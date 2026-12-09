@@ -1,35 +1,26 @@
 # LLM Gateway Benchmark
 
-Provider routing, failure fallback, request budget, and measured latency on labeled workloads.
+A deterministic local demonstration of request routing, provider fallback, answer scoring, and a per-request budget.
 
-## Run and verify
+## Tech stack
 
-Use Python 3.10 or newer. From this folder run:
+- Python 3.10+
+- Python standard library, including `time.perf_counter` for local timing
+
+## Run
+
+From this project folder:
 
 ```powershell
 python demo.py
 ```
 
-The default run uses the Python standard library and synthetic data. It raises an error if a check fails.
+## Verified result
 
-## Verified demo output
+The run passed fallback, scoring, and budget enforcement checks; the fast-then-fallback route scored 2/3 and the backup-only route scored 3/3. The run also passed `python -m compileall -q demo.py`.
 
-```text
-fast then fallback total fast_fixture 42
-fast then fallback currency backup_fixture USD
-fast then fallback status fast_fixture posted
-fast then fallback: 2/3 correct, p95=0.004ms, fixture credits per correct answer=2.50
-backup only total backup_fixture 42
-backup only currency backup_fixture USD
-backup only status backup_fixture pending
-backup only: 3/3 correct, p95=0.001ms, fixture credits per correct answer=2.00
-PASS: fallback, scoring, and budget enforcement; providers and costs are fixtures
-```
+Actual captured terminal output: [demo/demo-output.txt](demo/demo-output.txt).
 
 ## Scope
 
-Both providers and credits are deterministic fixtures. Reported latency measures local code only. The p95 uses nearest rank over three cases.
-
-## Publish
-
-Follow [COPILOT_HANDOFF.md](COPILOT_HANDOFF.md).
+Both providers and their costs are deterministic fixtures, not live model services or measured API prices. Latency is local code execution only; p95 uses nearest rank over three cases. This benchmark does not establish production provider performance.
